@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101426">
+  <title>LifeOS — Your Daily Assistant</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brandmark">✦</span><span>Life<span class="accent">OS</span><small>YOUR PERSONAL DAILY ASSISTANT</small></span></a>
+      <div class="top-actions"><span class="live-dot"></span><span id="clock">--:--</span><button class="icon-btn" id="settingsJump" aria-label="Settings">⚙</button></div>
+    </header>
+
+    <section class="hero">
+      <div><p class="eyebrow" id="todayLabel">YOUR DAY</p><h1 id="greeting">Good day.</h1><p class="sub">A little progress, every day. Let's make today count.</p></div>
+      <div class="date-card"><span>LOCAL DATE</span><strong id="dateText">—</strong><small>Asia/Karachi · PKT</small></div>
+    </section>
+
+    <section class="next-card">
+      <div class="next-icon">◷</div><div class="next-copy"><span class="eyebrow">UP NEXT</span><strong id="nextTitle">Your next reminder will appear here</strong><small id="nextMeta">Add your routine below to get started.</small></div>
+      <button class="primary small" id="testVoice">▶ Test voice</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>COMPLETED TODAY</span><strong id="doneCount">0</strong><small>Keep your momentum</small></article>
+      <article class="stat"><span>ON YOUR ROUTINE</span><strong id="routineCount">0</strong><small>Active reminders</small></article>
+      <article class="stat"><span>DAILY CONSISTENCY</span><strong id="progressPct">0%</strong><div class="progress"><i id="progressBar"></i></div></article>
+    </section>
+
+    <div class="section-head"><div><p class="eyebrow">YOUR DAILY FLOW</p><h2>Today's routine</h2></div><button class="outline" id="addTask">＋ Add reminder</button></div>
+    <section id="taskList" class="task-list"></section>
+
+    <section class="settings" id="settings">
+      <div class="section-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Assistant settings</h2></div></div>
+      <div class="settings-grid">
+        <article class="panel">
+          <h3>Notifications & voice</h3>
+          <p>Allow browser notifications and choose whether LifeOS speaks reminders while the app is open.</p>
+          <div class="button-row"><button class="primary" id="enableNotifications">Enable notifications</button><button class="outline" id="voiceToggle">Voice: On</button></div>
+          <p class="hint" id="permissionStatus">Notification permission has not been checked.</p>
+        </article>
+        <article class="panel">
+          <h3>Your preferences</h3>
+          <label class="field">Display name<input id="displayName" value="Ayaan" maxlength="24"></label>
+          <label class="field">Reminder sound<select id="voiceStyle"><option value="en-US">English voice</option><option value="en-GB">British English voice</option></select></label>
+          <button class="primary" id="savePrefs">Save preferences</button>
+        </article>
+      </div>
+      <p class="disclaimer">This first version stores your routine on this device. Keep LifeOS open for in-app voice alerts. Browser notifications while closed require an installed PWA and supported push setup; iPhone background voice playback is not supported by ordinary web apps.</p>
+    </section>
+    <footer>LifeOS <span>·</span> Built for steady progress.</footer>
+  </main>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <div class="dialog-head"><div><p class="eyebrow">ROUTINE EDITOR</p><h2 id="dialogTitle">Add reminder</h2></div><button class="icon-btn" value="cancel" aria-label="Close">✕</button></div>
+      <input type="hidden" id="taskId">
+      <label class="field">Activity name<input id="taskName" required maxlength="48" placeholder="e.g. Mathematics practice"></label>
+      <div class="form-row"><label class="field">Category<select id="taskCategory"><option>Study</option><option>Prayer</option><option>Fitness</option><option>Personal</option></select></label><label class="field">Time<input id="taskTime" type="time" required></label></div>
+      <label class="field">Days<select id="taskDays"><option value="daily">Every day</option><option value="weekdays">Monday–Friday</option><option value="weekend">Saturday–Sunday</option></select></label>
+      <label class="field">Spoken reminder<input id="taskMessage" maxlength="100" placeholder="e.g. Time for mathematics. You can do this."></label>
+      <div class="dialog-actions"><button class="outline" type="button" id="deleteTask">Delete</button><span></span><button class="outline" value="cancel">Cancel</button><button class="primary" id="saveTask" value="default">Save reminder</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
